@@ -46,7 +46,7 @@ export const timeline = [
   { title: 'Desenvolvedor de software', place: 'QWSoftware', period: '2021–2025', start: 2021, end: 2025, text: 'Plugins para Rundeck Community, automação em z/OS, modernização de rotinas legadas.' },
   { title: 'Desenvolvedor', place: 'Padrão iX', period: '2011–2021', start: 2011, end: 2021, text: 'Aplicações em nuvem com Java e Spring Boot, customizações sobre o Rundeck, otimização SQL.' },
   { title: 'MBA em TI, ênfase IBM Mainframe', place: 'Faculdade Alvorada', period: '2011–2012', start: 2011, end: 2012, text: '' },
-  { title: 'Primeiro projeto como desenvolvedor', place: 'Padrão iX', period: '2009–2010', start: 2009, end: 2011, text: 'Sistema QWCFP em JSF, PrimeFaces e PostgreSQL.' },
+  { title: 'Primeiro projeto como desenvolvedor', place: 'Padrão iX', period: '2009–2010', start: 2009, end: 2011, text: 'Q-Ware QWCFP, gerenciador de arquivos em Java 8, JBoss EAP 6.1, JSF e PrimeFaces.' },
   { title: 'Suporte e supervisão', place: 'Policentro e ID Informática', period: '1995–2009', start: 1995, end: 2009, text: 'De digitador a supervisor geral, depois suporte de redes e infraestrutura.' },
 ]
 export const timelineTicks = [1995, 2000, 2005, 2010, 2015, 2020, 2026]
@@ -69,11 +69,11 @@ export const projects = [
     url: '',
   },
   {
-    name: 'Relatórios de execução e SLA',
-    tag: 'Dados · Padrão iX',
-    context: 'Relatórios críticos sobre execuções de jobs, SLAs e previsões eram lentos.',
-    work: 'Reescrevi e otimizei as queries SQL e criei consultas para acompanhamento das execuções.',
-    stack: ['PostgreSQL', 'SQL', 'Groovy', 'REST'],
+    name: 'Q-Ware QWCFP, gerenciador de arquivos',
+    tag: 'Padrão iX · maior projeto',
+    context: 'O QWCFP é o gerenciador de arquivos da linha Q-Ware e foi o maior projeto em que trabalhei na Padrão iX.',
+    work: 'Desenvolvi o backend em Java 8 sobre JBoss EAP 6.1 e o frontend em JSF com PrimeFaces, com dados em PostgreSQL.',
+    stack: ['Java 8', 'JBoss EAP 6.1', 'JSF', 'PrimeFaces', 'PostgreSQL'],
     url: '',
   },
   {
