@@ -42,7 +42,7 @@ export const about = {
 // start/end posicionam a barra na linha do tempo; period é o texto exibido.
 export const timeline = [
   { title: 'Pós-graduação Java Applied Engineering', place: 'Anhanguera', period: '2026–2027', start: 2026, end: 2027, text: 'Em andamento, conclusão em março de 2027.', current: true },
-  { title: 'Desenvolvedor Full Stack', place: 'Basis Tecnologia', period: '2025', start: 2025, end: 2026, text: 'AGHU, o sistema de gestão dos hospitais universitários da EBSERH: Java com Spring, React e Angular, CI/CD com Docker e Kubernetes.' },
+  { title: 'Desenvolvedor Full Stack', place: 'Basis Tecnologia', period: '2025', start: 2025, end: 2026, text: 'AGHU, o sistema de gestão dos hospitais universitários da EBSERH: evolução de um sistema legado em Java 8 com Spring Boot.' },
   { title: 'Desenvolvedor de software', place: 'QWSoftware', period: '2021–2025', start: 2021, end: 2025, text: 'Plugins para Rundeck Community, automação em z/OS, modernização de rotinas legadas.' },
   { title: 'Desenvolvedor', place: 'Padrão iX', period: '2011–2021', start: 2011, end: 2021, text: 'Aplicações em nuvem com Java e Spring Boot, customizações sobre o Rundeck, otimização SQL.' },
   { title: 'MBA em TI, ênfase IBM Mainframe', place: 'Faculdade Alvorada', period: '2011–2012', start: 2011, end: 2012, text: '' },
@@ -54,7 +54,7 @@ export const timelineTicks = [1995, 2000, 2005, 2010, 2015, 2020, 2026]
 export const projects = [
   {
     name: 'Plugins para automação de jobs',
-    tag: 'Rundeck Community · 2011–2025',
+    tag: 'QWSoftware/QWControl · 2011–2025',
     context: 'Equipes de operação precisavam de recursos que o Rundeck padrão não oferece para gerenciar jobs corporativos.',
     work: 'Desenvolvi e mantive plugins e customizações sobre o Rundeck Community em Java, Groovy e Node.js, com telas em Vue.js e dados em PostgreSQL.',
     stack: ['Java', 'Groovy', 'Node.js', 'Vue.js', 'PostgreSQL', 'Rundeck'],
@@ -77,11 +77,11 @@ export const projects = [
     url: '',
   },
   {
-    name: 'Aplicações full stack com CI/CD',
+    name: 'Evolução do AGHU, sistema legado em Java 8',
     tag: 'AGHU · EBSERH · 2025',
-    context: 'AGHU, o Aplicativo de Gestão para Hospitais Universitários da EBSERH, com frontend, backend e integrações com outros sistemas.',
-    work: 'Desenvolvi APIs REST e SOAP em Java com Spring, JPA e Hibernate, interfaces em React e Angular, pipelines com Docker e Kubernetes e testes com JUnit, Selenium e Postman.',
-    stack: ['Java', 'Spring', 'React', 'Angular', 'Docker', 'Kubernetes'],
+    context: 'O AGHU, Aplicativo de Gestão para Hospitais Universitários da EBSERH, é um sistema legado construído em Java 8.',
+    work: 'Desenvolvi e mantive funcionalidades em Java com Spring Boot sobre a base legada em Java 8.',
+    stack: ['Java 8', 'Spring Boot', 'Sistema legado'],
     url: '',
   },
 ]
