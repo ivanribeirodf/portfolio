@@ -78,7 +78,7 @@ export const projects = [
   },
   {
     name: 'Evolução do AGHU, sistema legado em Java 8',
-    tag: 'AGHU · EBSERH · 2025',
+    tag: 'BASIS/EBSERH · AGHU · 2025',
     context: 'O AGHU, Aplicativo de Gestão para Hospitais Universitários da EBSERH, é um sistema legado construído em Java 8.',
     work: 'Desenvolvi e mantive funcionalidades em Java com Spring Boot sobre a base legada em Java 8.',
     stack: ['Java 8', 'Spring Boot', 'Sistema legado'],
