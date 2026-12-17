@@ -1,53 +1,94 @@
 // Edite este arquivo para personalizar textos, links e projetos.
+
 export const profile = {
   name: 'Ivan Ribeiro',
-  role: 'Software Developer',
-  location: 'Brasil',
+  role: 'Desenvolvedor Full Stack Sênior',
+  location: 'Brasília, DF',
   email: 'ivandf@gmail.com',
-  intro: 'Conectando sistemas, automatizando processos e construindo software que resolve problemas reais.',
-  about: 'Sou profissional de tecnologia com experiência em desenvolvimento de software, integração de sistemas e automação. Minha trajetória combina tecnologias modernas com plataformas corporativas robustas — do frontend e APIs ao universo mainframe.',
-  availability: 'Aberto a conversas e oportunidades',
+  availability: 'Aberto a novas oportunidades',
+  intro: 'Mais de 15 anos conectando sistemas modernos e mainframe. Java, React e PostgreSQL de um lado; z/OS, JCL e Rundeck do outro. Eu construo as pontes entre eles e automatizo o que ninguém deveria fazer à mão.',
+  meta: ['Java · Spring · React · z/OS', 'Pós em Java Applied Engineering'],
+  photo: '/foto-ivan.jpg',
+  photoAlt: 'Foto de Ivan Ribeiro sorrindo, de camisa branca e gravata rosa',
   links: {
     github: 'https://github.com/ivanribeirodf',
     linkedin: 'https://www.linkedin.com/in/ivanribeirodf/',
     email: 'mailto:ivandf@gmail.com',
-    cv: '', // Informe aqui o caminho do currículo, por exemplo: /ivan-ribeiro-cv.pdf
+    cv: '/curriculo-ivan-ribeiro.pdf', // coloque o PDF em public/ com este nome
   },
 }
 
-export const skillGroups = [
-  { title: 'Backend & APIs', note: 'Lógica, serviços e integrações', skills: ['Java', 'Python', 'Groovy', 'Node.js', 'REST APIs'] },
-  { title: 'Frontend', note: 'Interfaces e experiências web', skills: ['React', 'Vue.js', 'JavaScript', 'HTML & CSS'] },
-  { title: 'Mainframe', note: 'Ambientes corporativos', skills: ['COBOL', 'JCL', 'REXX', 'z/OS'] },
-  { title: 'Automation & Data', note: 'Operação e persistência', skills: ['Rundeck', 'PostgreSQL', 'Gradle', 'Git', 'CI/CD'] },
+export const numbers = [
+  { value: '17', label: 'anos desenvolvendo software' },
+  { value: '30', label: 'anos em tecnologia' },
+  { value: '14', label: 'anos com Rundeck' },
+  { value: 'z/OS', label: 'MBA com ênfase em IBM Mainframe' },
 ]
+
+export const about = {
+  title: 'Trabalho entre dois mundos.',
+  paragraphs: [
+    'Comecei em tecnologia em 1995, digitando documentos, e cheguei a supervisor geral antes de migrar para suporte de redes e, em 2009, para desenvolvimento. Desde então trabalho em projetos corporativos em Brasília com Java, Spring, React e PostgreSQL.',
+    'Na maior parte desse tempo estive perto do mainframe: tenho MBA com ênfase em IBM Mainframe, escrevo JCL e REXX e automatizo rotinas batch em z/OS 2.5 e 3.1. Há mais de dez anos desenvolvo plugins e customizações sobre o Rundeck Community para automação de jobs.',
+    'Gosto de levar um processo legado para uma API, transformar uma rotina manual em job agendado e fazer o relatório que roda em horas rodar em minutos.',
+  ],
+  cards: [
+    { title: 'Sistemas corporativos', text: 'Java, Spring, React e PostgreSQL em projetos corporativos desde 2009.' },
+    { title: 'Mainframe na prática', text: 'z/OS, JCL, REXX e rotinas batch, com MBA em IBM Mainframe.' },
+    { title: 'Automação de ponta a ponta', text: 'Plugins para Rundeck Community, CI/CD com Jenkins, GitLab e GitHub Actions.' },
+  ],
+}
+
+// start/end posicionam a barra na linha do tempo; period é o texto exibido.
+export const timeline = [
+  { title: 'Pós-graduação Java Applied Engineering', place: 'Anhanguera', period: '2026–2027', start: 2026, end: 2027, text: 'Em andamento, conclusão em março de 2027.', current: true },
+  { title: 'Desenvolvedor Full Stack', place: 'Basis Tecnologia', period: '2025', start: 2025, end: 2026, text: 'AGHU, o sistema de gestão dos hospitais universitários da EBSERH: Java com Spring, React e Angular, CI/CD com Docker e Kubernetes.' },
+  { title: 'Desenvolvedor de software', place: 'QWSoftware', period: '2021–2025', start: 2021, end: 2025, text: 'Plugins para Rundeck Community, automação em z/OS, modernização de rotinas legadas.' },
+  { title: 'Desenvolvedor', place: 'Padrão iX', period: '2011–2021', start: 2011, end: 2021, text: 'Aplicações em nuvem com Java e Spring Boot, customizações sobre o Rundeck, otimização SQL.' },
+  { title: 'MBA em TI, ênfase IBM Mainframe', place: 'Faculdade Alvorada', period: '2011–2012', start: 2011, end: 2012, text: '' },
+  { title: 'Primeiro projeto como desenvolvedor', place: 'Padrão iX', period: '2009–2010', start: 2009, end: 2011, text: 'Sistema QWCFP em JSF, PrimeFaces e PostgreSQL.' },
+  { title: 'Suporte e supervisão', place: 'Policentro e ID Informática', period: '1995–2009', start: 1995, end: 2009, text: 'De digitador a supervisor geral, depois suporte de redes e infraestrutura.' },
+]
+export const timelineTicks = [1995, 2000, 2005, 2010, 2015, 2020, 2026]
 
 export const projects = [
   {
-    number: '01',
-    name: 'Automation & Rundeck',
-    type: 'AUTOMAÇÃO · INTEGRAÇÃO',
-    description: 'Desenvolvimento de extensões e experiências personalizadas para automatizar rotinas e facilitar operações em ambientes corporativos.',
-    stack: ['Java', 'Groovy', 'Vue.js', 'Rundeck'],
+    name: 'Plugins para automação de jobs',
+    tag: 'Rundeck Community · 2011–2025',
+    context: 'Equipes de operação precisavam de recursos que o Rundeck padrão não oferece para gerenciar jobs corporativos.',
+    work: 'Desenvolvi e mantive plugins e customizações sobre o Rundeck Community em Java, Groovy e Node.js, com telas em Vue.js e dados em PostgreSQL.',
+    stack: ['Java', 'Groovy', 'Node.js', 'Vue.js', 'PostgreSQL', 'Rundeck'],
     url: '',
-    status: 'Projeto demonstrativo',
   },
   {
-    number: '02',
-    name: 'Enterprise Reporting',
-    type: 'BACKEND · OBSERVABILIDADE',
-    description: 'Construção de relatórios e consultas para acompanhar execuções, SLAs e previsões de processamento de jobs.',
-    stack: ['Groovy', 'PostgreSQL', 'REST'],
+    name: 'Modernização de rotinas batch',
+    tag: 'Mainframe z/OS · 2021–2025',
+    context: 'Rotinas críticas em z/OS levavam tempo demais e dependiam de execução e acompanhamento manuais.',
+    work: 'Criei scripts de automação em JCL, REXX e Python, integrei execução e monitoramento ao agendador e documentei o processo para as equipes.',
+    stack: ['z/OS', 'JCL', 'REXX', 'Python', 'Groovy'],
     url: '',
-    status: 'Projeto demonstrativo',
   },
   {
-    number: '03',
-    name: 'Modern APIs',
-    type: 'BACKEND · ARQUITETURA',
-    description: 'APIs organizadas em camadas, com CRUD, validações, DTOs, documentação e persistência relacional.',
-    stack: ['Java', 'Python', 'Node.js', 'PostgreSQL'],
+    name: 'Relatórios de execução e SLA',
+    tag: 'Dados · Padrão iX',
+    context: 'Relatórios críticos sobre execuções de jobs, SLAs e previsões eram lentos.',
+    work: 'Reescrevi e otimizei as queries SQL e criei consultas para acompanhamento das execuções.',
+    stack: ['PostgreSQL', 'SQL', 'Groovy', 'REST'],
     url: '',
-    status: 'Projeto demonstrativo',
   },
+  {
+    name: 'Aplicações full stack com CI/CD',
+    tag: 'AGHU · EBSERH · 2025',
+    context: 'AGHU, o Aplicativo de Gestão para Hospitais Universitários da EBSERH, com frontend, backend e integrações com outros sistemas.',
+    work: 'Desenvolvi APIs REST e SOAP em Java com Spring, JPA e Hibernate, interfaces em React e Angular, pipelines com Docker e Kubernetes e testes com JUnit, Selenium e Postman.',
+    stack: ['Java', 'Spring', 'React', 'Angular', 'Docker', 'Kubernetes'],
+    url: '',
+  },
+]
+
+export const skillGroups = [
+  { title: 'Backend e APIs', skills: ['Java', 'Spring', 'JPA / Hibernate', 'Groovy', 'Python', 'Node.js', 'REST e SOAP'] },
+  { title: 'Frontend', skills: ['React', 'Angular', 'Vue.js', 'JavaScript', 'JSF / PrimeFaces'] },
+  { title: 'Mainframe', skills: ['z/OS 2.5 e 3.1', 'JCL', 'REXX', 'Rotinas batch'] },
+  { title: 'Automação, dados e DevOps', skills: ['Rundeck Community', 'Apache NiFi', 'PostgreSQL', 'MySQL', 'Docker', 'Kubernetes', 'Jenkins', 'GitLab CI', 'GitHub Actions'] },
 ]
