@@ -1,79 +1,93 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Menu, X, ArrowUpRight, Download } from 'lucide-react'
-import { profile, numbers, about, timeline, timelineTicks, projects, skillGroups } from './data'
+import { shared, content } from './data'
 
-const navItems = [
-  ['Sobre', '#sobre'], ['Trajetória', '#trajetoria'], ['Projetos', '#projetos'], ['Tecnologias', '#stack'],
-]
+// Idioma: ?lang=en ou ?lang=pt no link > escolha salva > idioma do navegador.
+function initialLang() {
+  const q = new URLSearchParams(window.location.search).get('lang')
+  if (q === 'pt' || q === 'en') return q
+  try {
+    const saved = localStorage.getItem('lang')
+    if (saved === 'pt' || saved === 'en') return saved
+  } catch {}
+  const langs = navigator.languages?.length ? navigator.languages : [navigator.language || 'pt']
+  return langs[0]?.toLowerCase().startsWith('pt') ? 'pt' : 'en'
+}
 
-function Header() {
+function Header({ t, lang, toggle }) {
   const [open, setOpen] = useState(false)
   const close = () => setOpen(false)
   return <header>
     <div className="wrap">
-      <a className="logo" href="#inicio" onClick={close}><b>IR</b>{profile.name}</a>
-      <nav aria-label="Seções" className={open ? 'open' : ''}>
-        {navItems.map(([label, href]) => <a key={href} href={href} onClick={close}>{label}</a>)}
+      <a className="logo" href="#inicio" onClick={close}><b>IR</b>{shared.name}</a>
+      <nav aria-label={t.ui.sections} className={open ? 'open' : ''}>
+        {t.ui.nav.map(([label, href]) => <a key={href} href={href} onClick={close}>{label}</a>)}
+        <a className="m-only" href="#contato" onClick={close}>{t.ui.contactBtn}</a>
       </nav>
-      <a className="btn pri" href="#contato" onClick={close}>Fale comigo</a>
-      <button className="menu" onClick={() => setOpen(!open)} aria-label={open ? 'Fechar menu' : 'Abrir menu'} aria-expanded={open}>
+      <button className="lang" onClick={toggle} aria-label={t.ui.switchLabel} title={t.ui.switchLabel}>
+        <span className={lang === 'pt' ? 'on' : ''}>PT</span><span className={lang === 'en' ? 'on' : ''}>EN</span>
+      </button>
+      <a className="btn pri" href="#contato" onClick={close}>{t.ui.contactBtn}</a>
+      <button className="menu" onClick={() => setOpen(!open)} aria-label={open ? t.ui.closeMenu : t.ui.openMenu} aria-expanded={open}>
         {open ? <X size={22}/> : <Menu size={22}/>}
       </button>
     </div>
   </header>
 }
 
-function Hero() {
+function Hero({ t }) {
+  const p = t.profile
   return <section className="hero">
     <div className="wrap">
       <div>
-        <div className="status"><i/>{profile.availability}</div>
-        <h1>{profile.name}<span>{profile.role}</span></h1>
-        <p className="lead">{profile.intro}</p>
+        <div className="status"><i/>{p.availability}</div>
+        <h1>{shared.name}<span>{p.role}</span></h1>
+        <p className="lead">{p.intro}</p>
         <div className="cta">
-          <a className="btn pri" href="#projetos">Ver projetos</a>
-          {profile.links.cv && <a className="btn" href={profile.links.cv} target="_blank" rel="noopener">Baixar CV (PDF)</a>}
+          <a className="btn pri" href="#projetos">{t.ui.seeProjects}</a>
+          {shared.links.cv && <a className="btn" href={shared.links.cv} target="_blank" rel="noopener">{t.ui.downloadCv}</a>}
         </div>
-        <div className="meta"><span><strong>{profile.location}</strong></span>{profile.meta.map(m => <span key={m}>{m}</span>)}</div>
+        <div className="meta"><span><strong>{p.location}</strong></span>{p.meta.map(m => <span key={m}>{m}</span>)}</div>
       </div>
       <figure className="photo">
-        <img src={profile.photo} alt={profile.photoAlt} width="640" height="790"/>
+        <img src={shared.photo} alt={p.photoAlt} width="640" height="790"/>
       </figure>
     </div>
   </section>
 }
 
-function Numbers() {
-  return <section className="scale" aria-label="Em números">
+function Numbers({ t }) {
+  return <section className="scale" aria-label={t.ui.numbersLabel}>
     <div className="wrap nums">
-      {numbers.map(n => <div key={n.label}><b>{n.value}</b><span>{n.label}</span></div>)}
+      {t.numbers.map(n => <div key={n.label}><b>{n.value}</b><span>{n.label}</span></div>)}
     </div>
   </section>
 }
 
-function About() {
+function About({ t }) {
   return <section id="sobre">
     <div className="wrap">
       <div className="two">
-        <h2>{about.title}</h2>
-        <div className="txt">{about.paragraphs.map(p => <p key={p}>{p}</p>)}</div>
+        <h2>{t.about.title}</h2>
+        <div className="txt">{t.about.paragraphs.map(p => <p key={p}>{p}</p>)}</div>
       </div>
       <div className="cards">
-        {about.cards.map(c => <div className="card" key={c.title}><h3>{c.title}</h3><p>{c.text}</p></div>)}
+        {t.about.cards.map(c => <div className="card" key={c.title}><h3>{c.title}</h3><p>{c.text}</p></div>)}
       </div>
     </div>
   </section>
 }
 
-function Timeline() {
-  const min = timelineTicks[0], span = timelineTicks.at(-1) + 1 - min
+function Timeline({ t }) {
+  const ticks = shared.timelineTicks
+  const min = ticks[0], span = ticks.at(-1) + 1 - min
   return <section id="trajetoria">
     <div className="wrap">
-      <h2>Trajetória</h2>
-      <p className="lead">Do suporte ao desenvolvimento, sempre em Brasília.</p>
+      <h2>{t.ui.timelineTitle}</h2>
+      <p className="lead">{t.ui.timelineLead}</p>
       <div className="axis">
-        <div className="years" aria-hidden="true">{timelineTicks.map(t => <span key={t}>{t}</span>)}</div>
-        {timeline.map(j => <div className="row" key={j.title + j.period}>
+        <div className="years" aria-hidden="true">{ticks.map(y => <span key={y}>{y}</span>)}</div>
+        {t.timeline.map(j => <div className="row" key={j.title + j.period}>
           <div className="who"><b>{j.title}</b><span>{j.place} · {j.period}</span></div>
           <div className="track" aria-hidden="true">
             <div className={j.current ? 'bar now' : 'bar'} style={{ left: `${(j.start - min) / span * 100}%`, width: `${Math.max(1.6, (j.end - j.start) / span * 100)}%` }}/>
@@ -81,63 +95,74 @@ function Timeline() {
           {j.text && <p>{j.text}</p>}
         </div>)}
       </div>
-      {profile.links.cv && <div className="cv"><a className="btn" href={profile.links.cv} target="_blank" rel="noopener"><Download size={18}/> Baixar CV completo (PDF)</a></div>}
+      {shared.links.cv && <div className="cv"><a className="btn" href={shared.links.cv} target="_blank" rel="noopener"><Download size={18}/> {t.ui.downloadCvFull}</a></div>}
     </div>
   </section>
 }
 
-function Projects() {
+function Projects({ t }) {
   return <section id="projetos">
     <div className="wrap">
-      <h2>Projetos</h2>
-      <p className="lead">Trabalhos feitos para empresas e para o setor público.</p>
+      <h2>{t.ui.projectsTitle}</h2>
+      <p className="lead">{t.ui.projectsLead}</p>
       <div className="grid">
-        {projects.map(p => <article className="case" key={p.name}>
+        {t.projects.map(p => <article className="case" key={p.name}>
           <span className="tag">{p.tag}</span>
           <h3>{p.name}</h3>
           <dl>
-            <div><dt>Contexto</dt><dd>{p.context}</dd></div>
-            <div><dt>O que fiz</dt><dd>{p.work}</dd></div>
+            <div><dt>{t.ui.context}</dt><dd>{p.context}</dd></div>
+            <div><dt>{t.ui.work}</dt><dd>{p.work}</dd></div>
           </dl>
           <div className="chips">{p.stack.map(s => <span key={s}>{s}</span>)}</div>
-          {p.url && <a className="more" href={p.url} target="_blank" rel="noopener">Ver repositório <ArrowUpRight size={16}/></a>}
+          {p.url && <a className="more" href={p.url} target="_blank" rel="noopener">{t.ui.repo} <ArrowUpRight size={16}/></a>}
         </article>)}
       </div>
     </div>
   </section>
 }
 
-function Stack() {
+function Stack({ t }) {
   return <section id="stack">
     <div className="wrap">
-      <h2>Tecnologias</h2>
+      <h2>{t.ui.stackTitle}</h2>
       <div className="stackg">
-        {skillGroups.map(g => <div key={g.title}><h3>{g.title}</h3><ul>{g.skills.map(s => <li key={s}>{s}</li>)}</ul></div>)}
+        {t.skillGroups.map(g => <div key={g.title}><h3>{g.title}</h3><ul>{g.skills.map(s => <li key={s}>{s}</li>)}</ul></div>)}
       </div>
     </div>
   </section>
 }
 
-function Contact() {
+function Contact({ t }) {
   return <section className="contact" id="contato">
     <div className="wrap">
-      <h2>Vamos conversar?</h2>
-      <p className="lead">Estou aberto a novos projetos e oportunidades como desenvolvedor full stack, em especial onde sistemas modernos precisam conversar com o mainframe.</p>
+      <h2>{t.ui.contactTitle}</h2>
+      <p className="lead">{t.ui.contactLead}</p>
       <div className="links">
-        <a href={profile.links.email}><small>E-mail</small><b>{profile.email}</b></a>
-        <a href={profile.links.linkedin} target="_blank" rel="noopener"><small>LinkedIn</small><b>in/ivanribeirodf</b></a>
-        <a href={profile.links.github} target="_blank" rel="noopener"><small>GitHub</small><b>ivanribeirodf</b></a>
+        <a href={shared.links.email}><small>E-mail</small><b>{shared.email}</b></a>
+        <a href={shared.links.linkedin} target="_blank" rel="noopener"><small>LinkedIn</small><b>in/ivanribeirodf</b></a>
+        <a href={shared.links.github} target="_blank" rel="noopener"><small>GitHub</small><b>ivanribeirodf</b></a>
       </div>
     </div>
   </section>
 }
 
 export default function App() {
+  const [lang, setLang] = useState(initialLang)
+  const t = content[lang]
+
+  useEffect(() => {
+    document.documentElement.lang = t.htmlLang
+    document.title = t.title
+    try { localStorage.setItem('lang', lang) } catch {}
+  }, [lang, t])
+
+  const toggle = () => setLang(lang === 'pt' ? 'en' : 'pt')
+
   return <>
-    <Header/>
+    <Header t={t} lang={lang} toggle={toggle}/>
     <main id="inicio">
-      <Hero/><Numbers/><About/><Timeline/><Projects/><Stack/><Contact/>
+      <Hero t={t}/><Numbers t={t}/><About t={t}/><Timeline t={t}/><Projects t={t}/><Stack t={t}/><Contact t={t}/>
     </main>
-    <footer><div className="wrap"><span>© {new Date().getFullYear()} {profile.name} · ivanribeiro.dev.br</span><a href="#inicio">Voltar ao topo</a></div></footer>
+    <footer><div className="wrap"><span>© {new Date().getFullYear()} {shared.name} · ivanribeiro.dev.br</span><a href="#inicio">{t.ui.backToTop}</a></div></footer>
   </>
 }
